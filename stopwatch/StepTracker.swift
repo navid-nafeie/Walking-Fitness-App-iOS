@@ -1,3 +1,8 @@
+
+//Step Tracker
+//Shaheen & Navid Nafeie
+
+
 import Foundation
 import CoreMotion
 

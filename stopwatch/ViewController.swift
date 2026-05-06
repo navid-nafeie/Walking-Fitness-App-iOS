@@ -22,8 +22,6 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
     @IBOutlet weak var walkcount: UILabel!
     @IBOutlet weak var avgwalks: UILabel!
     
-    
-    
     @IBOutlet weak var stepLabel: UILabel!
     //@IBOutlet weak var stepLabel: UILabel!
     @IBOutlet weak var mile: UILabel!
@@ -38,13 +36,9 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
     
     let userDefaults = UserDefaults.standard
     
-
-    
     let START = "startTime"
     let STOP = "stopTime"
     let COUNT = "countTime"
-    
-  
     
     struct WalkData: Codable{
         let myDuration: TimeInterval
@@ -89,7 +83,6 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
         
         updateUI()
         setupSteps()
-        
         
     }
     
@@ -165,7 +158,6 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
         return formatter.string(from: date)
     }
 
-
     @IBAction func startStopWAction(_ sender: Any) {
         
         if countTimer{
@@ -173,8 +165,6 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
             if let start = startVar{
                 let myDuration = Date().timeIntervalSince(start)
                 addWalkData(myDuration: myDuration) // save walk
-                
-                
             }
             initStop(date: Date())
             stopTimer()
@@ -241,8 +231,6 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
             currentWalkStart = nil
             timeSet(0)
         }
-        
-        
     }
     
     func timeSet(_ val: Int){
@@ -260,7 +248,6 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
         return (hours, minutes, seconds)
     }
     
-    
     func timeFormatter(_ totalSeconds: TimeInterval) ->String{
         let theTotal = Int(totalSeconds)
         
@@ -269,10 +256,7 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
         let seconds = (theTotal % 3600) % 60
         
         return String(format: "%02d:%02d:%02d", hours, minutes, seconds)
-        
-        
     }
-    
     
     func timeToString(hours: Int, minutes: Int, seconds: Int) -> String{
         
@@ -287,7 +271,6 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
         
         return stringForTime
     }
-    
     
     @IBAction func resetWAction(_ sender: Any) {
         
@@ -313,7 +296,6 @@ class ViewController: UIViewController, UNUserNotificationCenterDelegate {
         countTimer = val
         userDefaults.set(countTimer, forKey: COUNT)
     }
-    
     
     func addWalkData(myDuration: TimeInterval){
         let aNewWalk = WalkData(myDuration : myDuration, myDate: Date())
@@ -370,7 +352,6 @@ extension ViewController: UITableViewDataSource, UITableViewDelegate {
         myCell.detailTextLabel?.text = timeFormatter(myWalk.myDuration)
         
         return myCell
-        
         
     }
     //Delete entries on table
